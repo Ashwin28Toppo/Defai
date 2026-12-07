@@ -202,7 +202,7 @@ router.post('/prompt', async (req, res) => {
   res.flushHeaders();
 
   try {
-    const modelVersion = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+    const modelVersion = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
     const model = genAI.getGenerativeModel({
       model: modelVersion,
       tools,
@@ -444,7 +444,8 @@ router.post('/prompt', async (req, res) => {
     }
 
   } catch (error) {
-    res.write(`data: ${JSON.stringify({ type: 'error', content: 'Gemini API error.' })}\n\n`);
+    console.error('Gemini API error:', error);
+    res.write(`data: ${JSON.stringify({ type: 'error', content: `Gemini API error: ${error.message}` })}\n\n`);
   } finally {
     res.end();
   }
